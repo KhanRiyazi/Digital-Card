@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>AI-Powered Digital Student ID | CBSE | ICSE | University</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* AI Badge */
+        .ai-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .student-name {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .roll-number {
+            color: #FFD700;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .board-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-top: 10px;
+            color: white;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            font-size: 10px;
+            color: #667eea;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            word-break: break-word;
+        }
+
+        .qr-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .qr-code img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+        }
+
+        .qr-text h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .qr-text p {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .ai-insight {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #667eea30;
+        }
+
+        .ai-insight h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .ai-insight p {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-principal {
+            background: #dc3545;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 10px;
+            color: #999;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .btn, .modal, .button-group { display: none; }
+            .card { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Principal Login Modal -->
+<div id="principalModal" class="modal">
+    <div class="modal-content">
+        <h2>🔐 Principal Access</h2>
+        <div id="modalError" class="error-message" style="display: none;"></div>
+        <input type="text" id="username" placeholder="Username" autocomplete="off">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="loginToDashboard()" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">Login to Dashboard</button>
+        <button onclick="closeModal()" style="background: #e0e0e0; margin-top: 10px;">Cancel</button>
+    </div>
+</div>
+
+<div class="card" id="card">
+    <div class="ai-badge">🤖 AI-Powered Digital ID</div>
+    <div class="card-header">
+        <div class="avatar">👨‍🎓</div>
+        <div class="student-name">{{ student.name }}</div>
+        <div class="roll-number">ID: {{ student.roll_number }}</div>
+        <div class="board-info">
+            {% if 'CBSE' in student.school_name or 'CBSE' in student.class_name %}
+            🎓 Affiliated to CBSE Board
+            {% elif 'ICSE' in student.school_name or 'ICSE' in student.class_name %}
+            🎓 Affiliated to ICSE Board
+            {% else %}
+            🎓 Higher Education Institution
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">📚 Class/Grade</div>
+                <div class="info-value">{{ student.class_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">🏫 Institution</div>
+                <div class="info-value">{{ student.school_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">📞 Contact</div>
+                <div class="info-value">{{ student.contact_number }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">📧 Email</div>
+                <div class="info-value">{{ student.email }}</div>
+            </div>
+            {% if student.parent_name %}
+            <div class="info-item">
+                <div class="info-label">👨‍👩‍👧 Parent/Guardian</div>
+                <div class="info-value">{{ student.parent_name }}</div>
+            </div>
+            {% endif %}
+            {% if student.blood_group %}
+            <div class="info-item">
+                <div class="info-label">🩸 Blood Group</div>
+                <div class="info-value">{{ student.blood_group }}</div>
+            </div>
+            {% endif %}
+            {% if student.programming_skill %}
+            <div class="info-item">
+                <div class="info-label">⭐ Technical Skill</div>
+                <div class="info-value">{{ "⭐" * student.programming_skill }}{{ "☆" * (5 - student.programming_skill) }}</div>
+            </div>
+            {% endif %}
+            {% if student.favorite_language %}
+            <div class="info-item">
+                <div class="info-label">💻 Preferred Language</div>
+                <div class="info-value">{{ student.favorite_language }}</div>
+            </div>
+            {% endif %}
+            {% if student.career_goal %}
+            <div class="info-item">
+                <div class="info-label">🎯 Career Goal</div>
+                <div class="info-value">{{ student.career_goal }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-code">
+                <img src="{{ qr_code_path }}" alt="QR Code">
+            </div>
+            <div class="qr-text">
+                <h3>📲 Scan to Verify</h3>
+                <p>Use this QR code for instant verification of student identity</p>
+                <button onclick="expandQR()" style="margin-top: 10px; padding: 5px 15px; background: #667eea; border: none; border-radius: 5px; color: white; cursor: pointer;">🔍 Expand QR</button>
+            </div>
+        </div>
+
+        <!-- AI-Powered Insights -->
+        <div class="ai-insight">
+            <h4>🤖 AI Learning Insight</h4>
+            <p>
+                {% if student.programming_skill and student.programming_skill >= 4 %}
+                🌟 Exceptional technical aptitude detected. Recommended advanced courses: AI/ML, Cloud Architecture, System Design.
+                {% elif student.programming_skill and student.programming_skill >= 3 %}
+                📈 Good foundation in programming. Focus on DSA and project-based learning for skill enhancement.
+                {% else %}
+                💡 Starting your tech journey! Focus on fundamentals and practice coding daily for rapid improvement.
+                {% endif %}
+                
+                {% if student.career_goal %}
+                Your interest in {{ student.career_goal }} aligns with industry demand. Consider specializing in this domain.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="shareOnWhatsApp()">📱 Share on WhatsApp</button>
+            <button class="btn btn-secondary" onclick="saveAsImage()">💾 Save as Image</button>
+            <button class="btn btn-principal" onclick="openPrincipalModal()">👨‍🏫 Principal Dashboard</button>
+        </div>
+
+        <div class="footer">
+            <p>🔒 Digitally Verified | AI-Powered Student Identity System</p>
+            <p>© {{ current_year }} Digital Education Mission | Valid for Academic Year {{ current_year }}-{{ current_year + 1 }}</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const studentId = {{ student.id }};
+    const CARD_URL = window.location.href;
+    const SHARE_TEXT = `🎓 Digital Student ID: {{ student.name }} ({{ student.roll_number }}) | {{ student.school_name }} | Verified Digital Identity Card`;
+
+    function saveAsImage() {
+        const card = document.getElementById('card');
+        html2canvas(card, {
+            scale: 2,
+            backgroundColor: '#ffffff'
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `student_id_{{ student.roll_number }}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+            showToast('✅ ID Card saved successfully!');
+        }).catch(() => {
+            showToast('❌ Failed to save image', true);
+        });
+    }
+
+    function expandQR() {
+        const qrImg = document.querySelector('.qr-code img').src;
+        const modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.background = 'rgba(0,0,0,0.9)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '9999';
+        modal.onclick = () => modal.remove();
+        
+        const img = document.createElement('img');
+        img.src = qrImg;
+        img.style.width = '300px';
+        img.style.height = '300px';
+        img.style.borderRadius = '20px';
+        img.style.border = '3px solid white';
+        
+        modal.appendChild(img);
+        document.body.appendChild(modal);
+    }
+
+    function shareOnWhatsApp() {
+        window.open(`https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + ' ' + CARD_URL)}`, '_blank');
+    }
+
+    function showToast(message, isError = false) {
+        const toast = document.createElement('div');
+        toast.textContent = message;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = isError ? '#dc3545' : '#28a745';
+        toast.style.color = 'white';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '50px';
+        toast.style.zIndex = '10000';
+        toast.style.fontWeight = 'bold';
+        toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Principal Modal Functions
+    const modal = document.getElementById('principalModal');
+    
+    function openPrincipalModal() {
+        modal.style.display = 'block';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('modalError').style.display = 'none';
+    }
+    
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+    
+    async function loginToDashboard() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('modalError');
+        
+        if (!username || !password) {
+            errorDiv.textContent = 'Please enter both username and password';
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        try {
+            const response = await fetch('/admin/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    'username': username,
+                    'password': password
+                })
+            });
+            
+            if (response.redirected) {
+                window.location.href = response.url;
+            } else {
+                errorDiv.textContent = 'Invalid username or password';
+                errorDiv.style.display = 'block';
+            }
+        } catch (error) {
+            errorDiv.textContent = 'Login failed. Please try again.';
+            errorDiv.style.display = 'block';
+        }
+    }
+
+    // Track card view
+    fetch(`/api/track-view/{{ student.id }}`, { method: 'POST' }).catch(console.error);
+</script>
+</body>
+</html>

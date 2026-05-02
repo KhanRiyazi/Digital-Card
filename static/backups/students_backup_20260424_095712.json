@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "name": "Rizwan ",
+    "roll_number": "14",
+    "class_name": "10th",
+    "contact_number": "9897511437",
+    "school_name": "Amu Aligarh",
+    "home_address": "Rampur",
+    "email": "rizwanrka@gmail.com",
+    "facebook_id": "NA",
+    "instagram_id": "Na",
+    "github_account": "NA",
+    "qr_code_path": "/static/qrcodes/student_1_14_20260424.png",
+    "location": null,
+    "selected_courses": [
+      "Python Programming",
+      "Web Development",
+      "Data Science"
+    ],
+    "course_priorities": {},
+    "programming_skill": 4,
+    "technical_strengths": "Problem solving",
+    "improvement_areas": "Digital India",
+    "favorite_language": "Python",
+    "career_goal": "Data Scientist",
+    "teacher_reviews": [
+      {
+        "teacher": "Mathematics Teacher",
+        "subject": "Mathematics",
+        "rating": 5,
+        "review": "Good",
+        "date": "2026-04-24T09:44:21.666793"
+      },
+      {
+        "teacher": "Computer Science Teacher",
+        "subject": "Computer Science",
+        "rating": 5,
+        "review": "Good",
+        "date": "2026-04-24T09:44:21.666793"
+      },
+      {
+        "teacher": "Science Teacher",
+        "subject": "Science",
+        "rating": 5,
+        "review": "Good",
+        "date": "2026-04-24T09:44:21.666793"
+      }
+    ],
+    "suggestions": "NA",
+    "achievements": "NA",
+    "created_at": "2026-04-24T04:14:21.667792",
+    "updated_at": "2026-04-24T04:14:21.815484"
+  }
+]

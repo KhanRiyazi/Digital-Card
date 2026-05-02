@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Dashboard | AI Student Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 10px 0;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            padding: 0 30px 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .search-bar {
+            padding: 20px 30px;
+            background: white;
+            margin: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .students-table {
+            background: white;
+            margin: 0 30px 30px;
+            border-radius: 15px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f8f9fa;
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .view-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .btn-export {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .ai-insight-card {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏫 Principal Dashboard | AI Student Management System</h1>
+        <p>CBSE | ICSE | University - Digital Student Identity Platform</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>🎓 Total Students</h3>
+            <div class="stat-number">{{ stats.total_students }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>📍 Location Enabled</h3>
+            <div class="stat-number">{{ stats.students_with_location }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>⭐ Avg Technical Skill</h3>
+            <div class="stat-number">{{ stats.avg_programming_skill }}/5</div>
+        </div>
+        <div class="stat-card">
+            <h3>🏫 Partner Institutions</h3>
+            <div class="stat-number">{{ stats.school_stats|length }}</div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Students by Class/Grade</h3>
+            <canvas id="classChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Students by Institution</h3>
+            <canvas id="schoolChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Technical Skill Distribution</h3>
+            <canvas id="skillChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Popular Courses</h3>
+            <canvas id="courseChart"></canvas>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search by name, roll number, email, institution, or class..." onkeyup="filterTable()">
+    </div>
+
+    <div style="padding: 0 30px 20px; text-align: right;">
+        <button class="btn-export" onclick="exportJSON()">📥 Export JSON</button>
+        <button class="btn-export" onclick="exportCSV()">📊 Export CSV</button>
+        <button class="btn-export" onclick="location.reload()">🔄 Refresh</button>
+    </div>
+
+    <div class="students-table">
+        <table id="studentsTable">
+            <thead>
+                <tr><th>Name</th><th>Roll Number</th><th>Class</th><th>Institution</th><th>Contact</th><th>Skill Level</th><th>Career Goal</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td><strong>{{ student.name }}</strong><br><small style="color:#666">{{ student.email }}</small></td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.class_name }}</td>
+                    <td>{{ student.school_name }}</td>
+                    <td>{{ student.contact_number }}</td>
+                    <td>{% if student.programming_skill %}{{ "⭐" * student.programming_skill }}{% else %}—{% endif %}</td>
+                    <td><small>{{ student.career_goal or '—' }}</small></td>
+                    <td>
+                        <a href="/student-card/{{ student.id }}" target="_blank" class="view-btn">View</a>
+                        <button onclick="deleteStudent({{ student.id }})" class="delete-btn">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Charts
+        const classCtx = document.getElementById('classChart').getContext('2d');
+        new Chart(classCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ stats.class_stats.keys()|list|tojson }},
+                datasets: [{
+                    label: 'Number of Students',
+                    data: {{ stats.class_stats.values()|list|tojson }},
+                    backgroundColor: '#2a5298'
+                }]
+            }
+        });
+
+        const schoolCtx = document.getElementById('schoolChart').getContext('2d');
+        new Chart(schoolCtx, {
+            type: 'pie',
+            data: {
+                labels: {{ stats.school_stats.keys()|list|tojson }},
+                datasets: [{
+                    data: {{ stats.school_stats.values()|list|tojson }},
+                    backgroundColor: ['#2a5298', '#667eea', '#764ba2', '#28a745', '#dc3545']
+                }]
+            }
+        });
+
+        const skillCtx = document.getElementById('skillChart').getContext('2d');
+        new Chart(skillCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Expert (5)', 'Advanced (4)', 'Intermediate (3)', 'Beginner (2)', 'Novice (1)'],
+                datasets: [{
+                    data: [
+                        {{ stats.skill_distribution.get(5, 0) }},
+                        {{ stats.skill_distribution.get(4, 0) }},
+                        {{ stats.skill_distribution.get(3, 0) }},
+                        {{ stats.skill_distribution.get(2, 0) }},
+                        {{ stats.skill_distribution.get(1, 0) }}
+                    ],
+                    backgroundColor: ['#28a745', '#20c997', '#ffc107', '#fd7e14', '#dc3545']
+                }]
+            }
+        });
+
+        const courseCtx = document.getElementById('courseChart').getContext('2d');
+        new Chart(courseCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ stats.top_courses|map(attribute=0)|list|tojson }},
+                datasets: [{
+                    label: 'Enrolled Students',
+                    data: {{ stats.top_courses|map(attribute=1)|list|tojson }},
+                    backgroundColor: '#764ba2'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true
+            }
+        });
+
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('studentsTable');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let found = false;
+                for (let j = 0; j < cells.length - 1; j++) {
+                    if (cells[j] && cells[j].innerText.toLowerCase().indexOf(filter) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = found ? '' : 'none';
+            }
+        }
+
+        async function deleteStudent(id) {
+            if (confirm('⚠️ Are you sure you want to delete this student record? This action cannot be undone.')) {
+                const response = await fetch(`/api/student/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Failed to delete student');
+                }
+            }
+        }
+
+        function exportJSON() {
+            window.location.href = '/export/students?format=json';
+        }
+
+        function exportCSV() {
+            window.location.href = '/export/students?format=csv';
+        }
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            fetch('/api/dashboard/stats')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Dashboard stats updated:', data);
+                })
+                .catch(console.error);
+        }, 30000);
+    </script>
+</body>
+</html>

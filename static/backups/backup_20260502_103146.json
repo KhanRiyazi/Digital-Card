@@ -1,0 +1,47 @@
+{
+  "backup_date": "2026-05-02T10:31:46.497825",
+  "total_students": 2,
+  "system": "Bharat Digital Student Card System",
+  "students": [
+    {
+      "id": 1,
+      "name": "Rizwan ",
+      "roll_number": "14",
+      "class_name": "10th",
+      "contact_number": "9897511437",
+      "school_name": "Amu Aligarh",
+      "home_address": "Rampur",
+      "email": "rizwanrka@gmail.com",
+      "parent_name": "Taufeeq Uddin",
+      "parent_contact": "8786544325",
+      "blood_group": "B+",
+      "programming_skill": 4,
+      "favorite_language": "Python",
+      "career_goal": "NA",
+      "selected_courses": [
+        "Python Programming"
+      ],
+      "created_at": "2026-04-30T11:08:03.874223"
+    },
+    {
+      "id": 2,
+      "name": "Rizwan ",
+      "roll_number": "15",
+      "class_name": "10th",
+      "contact_number": "9897511437",
+      "school_name": "Amu Aligarh",
+      "home_address": "Rampur",
+      "email": "adeeba@gmail.com",
+      "parent_name": "Taufeeq Uddin",
+      "parent_contact": "8786544325",
+      "blood_group": null,
+      "programming_skill": null,
+      "favorite_language": "Python",
+      "career_goal": "NA",
+      "selected_courses": [
+        "Python Programming"
+      ],
+      "created_at": "2026-04-30T11:22:22.849623"
+    }
+  ]
+}

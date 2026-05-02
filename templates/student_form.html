@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Digital Student Registration | CBSE | ICSE | University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .required:after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .priority-input {
+            width: 80px;
+            margin-left: auto;
+        }
+
+        .stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label {
+            font-size: 30px;
+            color: #ddd;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .stars input:checked ~ label,
+        .stars label:hover,
+        .stars label:hover ~ label {
+            color: #ffc107;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c62828;
+        }
+
+        .btn-location {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI-Powered Digital Student ID System</h1>
+            <p>CBSE | ICSE | University - Register for Your Digital Identity Card</p>
+        </div>
+
+        <div class="form-card">
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/register">
+                <div class="row">
+                    <div class="form-group">
+                        <label class="required">Full Name</label>
+                        <input type="text" name="name" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Roll Number / Student ID</label>
+                        <input type="text" name="roll_number" required placeholder="Unique student identifier">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label class="required">Class / Grade / Year</label>
+                        <input type="text" name="class_name" required placeholder="e.g., 12th Science, B.Tech CSE">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Contact Number</label>
+                        <input type="tel" name="contact_number" required placeholder="10-digit mobile number">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label class="required">Institution / School / University</label>
+                        <input type="text" name="school_name" required placeholder="Your institution name">
+                        <small style="color: #666; font-size: 11px;">CBSE / ICSE / State Board / University affiliated</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Email Address</label>
+                        <input type="email" name="email" required placeholder="student@institution.edu">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Home Address</label>
+                    <textarea name="home_address" rows="2" required placeholder="Complete address with PIN code"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Parent/Guardian Name</label>
+                        <input type="text" name="parent_name" placeholder="Parent's full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Parent/Guardian Contact</label>
+                        <input type="tel" name="parent_contact" placeholder="Emergency contact number">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Blood Group (Optional)</label>
+                        <select name="blood_group">
+                            <option value="">Select Blood Group</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>O+</option><option>O-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📍 Location (Auto-detect)</label>
+                        <button type="button" class="btn-location" id="getLocationBtn">📍 Share Current Location</button>
+                        <input type="hidden" name="latitude" id="latitude">
+                        <input type="hidden" name="longitude" id="longitude">
+                        <small style="color: #666; font-size: 11px;">Enable location for enhanced security features</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Interests (Select all that apply)</label>
+                    <div class="course-grid">
+                        {% for course in ["Python Programming", "Web Development", "Data Science", "Artificial Intelligence", "Cybersecurity", "Mobile App Development", "Cloud Computing", "Game Development"] %}
+                        <div class="course-item">
+                            <input type="checkbox" name="courses" value="{{ course }}" id="course_{{ loop.index }}">
+                            <label for="course_{{ loop.index }}">{{ course }}</label>
+                            <input type="number" name="priority_{{ course.lower().replace(' ', '_') }}" class="priority-input" placeholder="Priority 1-5" min="1" max="5" disabled>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Technical Skill Level</label>
+                    <div class="stars">
+                        <input type="radio" name="programming_skill" value="5" id="star5"><label for="star5">★</label>
+                        <input type="radio" name="programming_skill" value="4" id="star4"><label for="star4">★</label>
+                        <input type="radio" name="programming_skill" value="3" id="star3"><label for="star3">★</label>
+                        <input type="radio" name="programming_skill" value="2" id="star2"><label for="star2">★</label>
+                        <input type="radio" name="programming_skill" value="1" id="star1"><label for="star1">★</label>
+                    </div>
+                    <small style="color: #666; font-size: 11px;">Rate your programming and technical skills</small>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Favorite Programming Language</label>
+                        <input type="text" name="favorite_language" placeholder="e.g., Python, Java, JavaScript">
+                    </div>
+                    <div class="form-group">
+                        <label>Career Goal</label>
+                        <input type="text" name="career_goal" placeholder="e.g., Software Engineer, Data Scientist">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Achievements & Certifications (Optional)</label>
+                    <textarea name="achievements" rows="2" placeholder="Share your achievements, projects, hackathon wins, or certifications"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Instagram ID</label>
+                        <input type="text" name="instagram_id" placeholder="@username">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub Profile</label>
+                        <input type="text" name="github_account" placeholder="github.com/username">
+                    </div>
+                </div>
+
+                <button type="submit">🎓 Generate AI-Powered Digital ID Card</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Enable priority inputs when checkbox is checked
+        document.querySelectorAll('input[name="courses"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const priorityInput = this.closest('.course-item').querySelector('.priority-input');
+                priorityInput.disabled = !this.checked;
+                if (!this.checked) priorityInput.value = '';
+            });
+        });
+
+        // Get location
+        document.getElementById('getLocationBtn').addEventListener('click', () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                    alert('✅ Location captured successfully! This enhances your digital ID security.');
+                }, () => {
+                    alert('❌ Unable to get location. Please enable location access for full features.');
+                });
+            } else {
+                alert('Geolocation is not supported by your browser');
+            }
+        });
+    </script>
+</body>
+</html>
